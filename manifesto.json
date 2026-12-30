@@ -1,0 +1,10 @@
+{
+ "pacotes": [
+  {
+   "n": 1,
+   "url": "https://raw.githubusercontent.com/rr-integra/melhor-historia-ja-contada/main/pacote-1.zip",
+   "sha256": "b75f95e2fd8f6696c4082ee3733283205d4890023619eb2ee598867e86d2a0fc",
+   "bytes": 34309164
+  }
+ ]
+}
