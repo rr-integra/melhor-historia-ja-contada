@@ -1,5 +1,5 @@
 // Guarda o aplicativo no aparelho para abrir sem internet. montar.py preenche a versão e a lista.
-const VERSAO = 'b295b02a8611', ARQUIVOS = ["./", "app.js", "cifra.js", "conteudo.bin", "estilo.css", "final_.webp", "icone.png", "intro_1.webp", "intro_2.webp", "intro_3.webp", "literata.woff2", "logo_rr.webp", "logo_rr_escuro.webp", "videos.json"];
+const VERSAO = 'c4dd2b625557', ARQUIVOS = ["./", "app.js", "cifra.js", "conteudo.bin", "estilo.css", "final_.webp", "icone.png", "intro_1.webp", "intro_2.webp", "intro_3.webp", "literata.woff2", "logo_rr.webp", "logo_rr_escuro.webp", "videos.json"];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k !== VERSAO && k !== 'videos').map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
