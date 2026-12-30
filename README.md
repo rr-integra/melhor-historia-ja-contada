@@ -6,7 +6,7 @@ Vídeos de contexto histórico do aplicativo A Melhor História Já Contada, um 
 
 - `manifesto.json`: lista que o aplicativo consulta para saber quais pacotes existem.
 - `pacote-1.zip` a `pacote-8.zip`: os vídeos, em grupos de até 30 capítulos. Cada pacote entra aqui quando fica pronto.
-- `docs/`: versão web do aplicativo, para iPhone. O texto dos capítulos está cifrado e só abre com o código de acesso.
+- `docs/`: versão web do aplicativo, para iPhone, e página de download para Android. O conteúdo está cifrado e só abre com o código de acesso.
 
 | Pacote | Capítulos | Situação |
 | --- | --- | --- |

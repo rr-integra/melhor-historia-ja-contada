@@ -1,7 +1,7 @@
 'use strict';
 // A Melhor História Já Contada, versão web. As regras de leitura são as mesmas do aplicativo Android.
 
-const TOTAL = 238, MINIMO = 180000, ITERACOES = 600000, NARRADO = -1;
+const TOTAL = 238, MINIMO = 180000, NARRADO = -1;
 const BLOQUEIO = 'Você entendeu o que Deus disse ser o necessário';
 const ETAPAS = ['ABERTURA', 'MAPA', 'CONTEXTO', 'TEXTO'];
 const app = document.getElementById('app');
@@ -30,25 +30,10 @@ function proximo() {
 }
 
 // ---------- Acesso ao conteúdo ----------
-const base64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
-const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-const arrumarCodigo = s => (s.toLowerCase().replace(/[^a-z0-9]/g, '').match(/.{1,4}/g) || []).join('-');
-
-// Arquivo: 16 bytes de sal, 12 de vetor inicial e o conteúdo em AES-GCM.
 async function abrirConteudo(codigo, chaveSalva) {
-  const r = await fetch('conteudo.bin');
-  if (!r.ok) throw new Error('rede');
-  const b = new Uint8Array(await r.arrayBuffer());
-  let bruta = chaveSalva && bytes(chaveSalva);
-  if (!bruta) {
-    const senha = await crypto.subtle.importKey('raw', new TextEncoder().encode(codigo), 'PBKDF2', false, ['deriveBits']);
-    bruta = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b.slice(0, 16), iterations: ITERACOES }, senha, 256);
-  }
-  const chave = await crypto.subtle.importKey('raw', bruta, 'AES-GCM', false, ['decrypt']);
-  let claro;
-  try { claro = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, chave, b.slice(28)); } catch { throw new Error('codigo'); }
+  const { claro, chave } = await decifrar('conteudo.bin', codigo, chaveSalva);
   dados = JSON.parse(new TextDecoder().decode(claro));
-  acesso = { codigo, chave: base64(bruta) }; gravar('acesso', acesso);
+  acesso = { codigo, chave }; gravar('acesso', acesso);
   capitulos = []; livros = [];
   for (const l of dados.biblia) {
     const de = capitulos.length;
@@ -413,6 +398,6 @@ if (!ETAPAS.includes(estado.etapa) || !Number.isInteger(estado.indice) || estado
 // Ao reabrir no meio da leitura, volta à abertura: o iPhone só libera a voz depois de um toque.
 if (!terminou()) estado.etapa = 'ABERTURA';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-const doEndereco = arrumarCodigo(decodeURIComponent(location.hash.slice(1)));
+const doEndereco = codigoDoEndereco();
 app.className = 'noturna';
 if (acesso.codigo && (!doEndereco || doEndereco === acesso.codigo)) entrar(acesso.codigo, acesso.chave); else entrar(doEndereco);
