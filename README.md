@@ -10,6 +10,7 @@ Vídeos de contexto histórico do aplicativo A Melhor História Já Contada, um 
 | Pacote | Capítulos | Situação |
 | --- | --- | --- |
 | 1 | Mateus 1 a Marcos 2 | Disponível |
+| 2 | Marcos 3 a Lucas 16 | Disponível |
 
 O aplicativo baixa os pacotes sozinho, conforme a leitura avança. Para assistir no computador, baixe o arquivo `.zip` e abra os vídeos, numerados na ordem dos capítulos.
 

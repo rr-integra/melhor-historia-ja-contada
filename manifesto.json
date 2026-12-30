@@ -5,6 +5,12 @@
    "url": "https://raw.githubusercontent.com/rr-integra/melhor-historia-ja-contada/main/pacote-1.zip",
    "sha256": "b75f95e2fd8f6696c4082ee3733283205d4890023619eb2ee598867e86d2a0fc",
    "bytes": 34309164
+  },
+  {
+   "n": 2,
+   "url": "https://raw.githubusercontent.com/rr-integra/melhor-historia-ja-contada/main/pacote-2.zip",
+   "sha256": "8163b7c5393157be510e60c03f2a59cc6437cb0be4ef29e332ac88126fe29fc9",
+   "bytes": 31880002
   }
  ]
 }
